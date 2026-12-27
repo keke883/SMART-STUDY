@@ -1,3 +1,4 @@
+
 name: Build SMART STUDY APK
 
 on:
@@ -21,20 +22,19 @@ jobs:
           java-version: '17'
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Accept Android licenses
-        run: yes | sdkmanager --licenses || true
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools'
 
       - name: Install Android SDK
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - name: Extract app source
         run: |
-          unzip -o app.zip -d .
-          echo "Checking project files:"
-          ls -la
-          ls -la app
+          mkdir -p app
+          unzip -o app.zip -d app
+          test -f app/build.gradle.kts
+          test -f app/src/main/AndroidManifest.xml
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
